@@ -1,0 +1,16 @@
+{
+  "model": "qwen3.5-9b-q4",
+  "temperature": 0.1, "seed": 42,
+  "k": 3, "chunk_size": 400, "lexical_weight": 0.08,
+  "memory_k": 3, "history_pairs": 3,
+  "profiles": {
+    "baseline": {"rerank": false},
+    "candidate": {"rerank": true}
+  },
+  "deadline_s": 60, "llm_timeout_s": 25, "tool_timeout_s": 4,
+  "attempts": 2, "backoff_s": 0.2, "parallel": 4,
+  "max_llm": 4, "max_tools": 5, "max_same_tool": 2,
+  "max_input_chars": 5500, "max_total_input_chars": 12500,
+  "plan_tokens": 48, "evidence_tokens": 64, "answer_tokens": 192,
+  "max_total_tokens_out": 320
+}

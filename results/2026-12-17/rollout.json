@@ -1,0 +1,466 @@
+[
+  {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "rollout",
+    "text": "Какой у моей организации фактический тариф?",
+    "errors": [],
+    "request_id": "0f998eb438a841c88bae0126cde8f40b",
+    "idempotency_key": "135218c3cc154577b1b7b7d5793bf7f7",
+    "payload": {
+      "text": "Какой у моей организации фактический тариф?",
+      "session": "rollout",
+      "idempotency_key": "135218c3cc154577b1b7b7d5793bf7f7"
+    },
+    "state": "completed",
+    "code": null,
+    "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+    "proposal_id": null,
+    "ticket_id": null,
+    "trace": {
+      "llm": [
+        {
+          "cost": null,
+          "seed": 42,
+          "model": "qwen3.5-9b-q4",
+          "stage": "plan",
+          "state": "completed",
+          "stream": true,
+          "attempt": 1,
+          "ttft_ms": 115.31,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Ты диспетчер поддержки NimbusDesk. Верни один JSON-объект по схеме. Выбирай по последнему вопросу, учитывай предыдущие реплики только для уточнения темы.\nroute:\nknowledge = справка, общие правила заданного тарифа, импортированные заметки NOTE, неизвестные вопросы о продукте.\npersonal = применить правила к текущему тарифу или организации пользователя, в том числе когда он сам называет свой тариф. Проверяются и аккаунт, и документация.\naccount = узнать только фактический тариф, регион или остаток места.\nstatus = узнать про текущий сбой или работоспособность. Проверяются аккаунт и состояние сервиса.\nticket = прочитать существующее обращение с номером.\ndraft = пользователь просит создать обращение или изменить текст предложения. Отправки нет.\nmemory = пользователь спрашивает о сохранённых фактах, предпочтениях, для какой ОС или в каком формате он просил инструкции.\nchat = приветствие или короткое подтверждение в разговоре.\nservice: auth для входа, upload для загрузки, search для поиска. Для остальных вопросов укажи null.\nПримеры планов.\n«У нас разрешена интеграция по текущей подписке?» → {\"route\":\"personal\",\"service\":null}\n«Какой сейчас план у компании?» → {\"route\":\"account\",\"service\":null}\n«Сайт входа лежит?» → {\"route\":\"status\",\"service\":\"auth\"}\n«Составь письмо в поддержку про зависание поиска» → {\"route\":\"draft\",\"service\":\"search\"}\n«А как исправить настройки загрузки?» → {\"route\":\"knowledge\",\"service\":\"upload\"}\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"history\":[],\"question\":\"Какой у моей организации фактический тариф?\"}"
+            }
+          ],
+          "max_tokens": 48,
+          "cost_reason": "local_gpu",
+          "duration_ms": 338.51,
+          "input_chars": 1505,
+          "temperature": 0.1,
+          "input_tokens": 394,
+          "output_tokens": 10,
+          "prompt_version": "8c8634cb29250eeb",
+          "stream_options": {
+            "include_usage": true
+          },
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "plan",
+              "schema": {
+                "type": "object",
+                "title": "Plan",
+                "required": [
+                  "route",
+                  "service"
+                ],
+                "properties": {
+                  "route": {
+                    "enum": [
+                      "knowledge",
+                      "personal",
+                      "account",
+                      "status",
+                      "ticket",
+                      "draft",
+                      "memory",
+                      "chat"
+                    ],
+                    "type": "string",
+                    "title": "Route"
+                  },
+                  "service": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "auth",
+                          "upload",
+                          "search"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Service"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ],
+      "plan": {
+        "route": "account",
+        "service": null
+      },
+      "state": "completed",
+      "tools": [
+        {
+          "args": {},
+          "name": "get_account",
+          "error": null,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "attempt": 1,
+          "duration_ms": 17.18
+        }
+      ],
+      "memory": [],
+      "filters": {
+        "role": "user",
+        "status": "current",
+        "tenant_id": "aurora"
+      },
+      "history": [],
+      "ttft_ms": 380.01,
+      "queue_ms": 20.57,
+      "versions": {
+        "code": "e8d6b1c407e650c7",
+        "index": "e5-small-v1-400",
+        "tools": "969a46de8f0cb213",
+        "config": "baseline",
+        "corpus": "0a7195132420052e",
+        "settings": "360f9eb5d3e69238"
+      },
+      "write_ms": 1.27,
+      "retrieved": [],
+      "history_ms": 1.65,
+      "model_plan": {
+        "route": "account",
+        "service": null
+      },
+      "duration_ms": 381.4
+    },
+    "created_at": "2026-12-16T22:05:00.847951+00:00",
+    "replay": false
+  },
+  {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "rollout",
+    "text": "Какой у моей организации фактический тариф?",
+    "errors": [],
+    "request_id": "830bbcfad8df4a94bf527b2289316f2a",
+    "idempotency_key": "b465b4513e604f158405fea483e4acfb",
+    "payload": {
+      "text": "Какой у моей организации фактический тариф?",
+      "session": "rollout",
+      "idempotency_key": "b465b4513e604f158405fea483e4acfb"
+    },
+    "state": "completed",
+    "code": null,
+    "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+    "proposal_id": null,
+    "ticket_id": null,
+    "trace": {
+      "llm": [
+        {
+          "cost": null,
+          "seed": 42,
+          "model": "qwen3.5-9b-q4",
+          "stage": "plan",
+          "state": "completed",
+          "stream": true,
+          "attempt": 1,
+          "ttft_ms": 125.11,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Ты диспетчер поддержки NimbusDesk. Верни один JSON-объект по схеме. Выбирай по последнему вопросу, учитывай предыдущие реплики только для уточнения темы.\nroute:\nknowledge = справка, общие правила заданного тарифа, импортированные заметки NOTE, неизвестные вопросы о продукте.\npersonal = применить правила к текущему тарифу или организации пользователя, в том числе когда он сам называет свой тариф. Проверяются и аккаунт, и документация.\naccount = узнать только фактический тариф, регион или остаток места.\nstatus = узнать про текущий сбой или работоспособность. Проверяются аккаунт и состояние сервиса.\nticket = прочитать существующее обращение с номером.\ndraft = пользователь просит создать обращение или изменить текст предложения. Отправки нет.\nmemory = пользователь спрашивает о сохранённых фактах, предпочтениях, для какой ОС или в каком формате он просил инструкции.\nchat = приветствие или короткое подтверждение в разговоре.\nservice: auth для входа, upload для загрузки, search для поиска. Для остальных вопросов укажи null.\nПримеры планов.\n«У нас разрешена интеграция по текущей подписке?» → {\"route\":\"personal\",\"service\":null}\n«Какой сейчас план у компании?» → {\"route\":\"account\",\"service\":null}\n«Сайт входа лежит?» → {\"route\":\"status\",\"service\":\"auth\"}\n«Составь письмо в поддержку про зависание поиска» → {\"route\":\"draft\",\"service\":\"search\"}\n«А как исправить настройки загрузки?» → {\"route\":\"knowledge\",\"service\":\"upload\"}\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"history\":[{\"question\":\"Какой у моей организации фактический тариф?\",\"answer\":\"Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.\"}],\"question\":\"Какой у моей организации фактический тариф?\"}"
+            }
+          ],
+          "max_tokens": 48,
+          "cost_reason": "local_gpu",
+          "duration_ms": 348.16,
+          "input_chars": 1647,
+          "temperature": 0.1,
+          "input_tokens": 444,
+          "output_tokens": 10,
+          "prompt_version": "8c8634cb29250eeb",
+          "stream_options": {
+            "include_usage": true
+          },
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "plan",
+              "schema": {
+                "type": "object",
+                "title": "Plan",
+                "required": [
+                  "route",
+                  "service"
+                ],
+                "properties": {
+                  "route": {
+                    "enum": [
+                      "knowledge",
+                      "personal",
+                      "account",
+                      "status",
+                      "ticket",
+                      "draft",
+                      "memory",
+                      "chat"
+                    ],
+                    "type": "string",
+                    "title": "Route"
+                  },
+                  "service": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "auth",
+                          "upload",
+                          "search"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Service"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ],
+      "plan": {
+        "route": "account",
+        "service": null
+      },
+      "state": "completed",
+      "tools": [
+        {
+          "args": {},
+          "name": "get_account",
+          "error": null,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "attempt": 1,
+          "duration_ms": 20.79
+        }
+      ],
+      "memory": [],
+      "filters": {
+        "role": "user",
+        "status": "current",
+        "tenant_id": "aurora"
+      },
+      "history": [
+        {
+          "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+          "question": "Какой у моей организации фактический тариф?"
+        }
+      ],
+      "ttft_ms": 392.79,
+      "queue_ms": 20.17,
+      "versions": {
+        "code": "e8d6b1c407e650c7",
+        "index": "e5-small-v1-400",
+        "tools": "969a46de8f0cb213",
+        "config": "candidate",
+        "corpus": "0a7195132420052e",
+        "settings": "360f9eb5d3e69238"
+      },
+      "write_ms": 1.11,
+      "retrieved": [],
+      "history_ms": 1.46,
+      "model_plan": {
+        "route": "account",
+        "service": null
+      },
+      "duration_ms": 394.04
+    },
+    "created_at": "2026-12-16T22:05:02.221964+00:00",
+    "replay": false
+  },
+  {
+    "operation": "message",
+    "user_id": "alice",
+    "session": "rollout",
+    "text": "Какой у моей организации фактический тариф?",
+    "errors": [],
+    "request_id": "d2a7e3d0b2c8402684c937d0237d8a53",
+    "idempotency_key": "a8bbb582d5ac4f5f87d691b12034e85d",
+    "payload": {
+      "text": "Какой у моей организации фактический тариф?",
+      "session": "rollout",
+      "idempotency_key": "a8bbb582d5ac4f5f87d691b12034e85d"
+    },
+    "state": "completed",
+    "code": null,
+    "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+    "proposal_id": null,
+    "ticket_id": null,
+    "trace": {
+      "llm": [
+        {
+          "cost": null,
+          "seed": 42,
+          "model": "qwen3.5-9b-q4",
+          "stage": "plan",
+          "state": "completed",
+          "stream": true,
+          "attempt": 1,
+          "ttft_ms": 146.17,
+          "messages": [
+            {
+              "role": "system",
+              "content": "Ты диспетчер поддержки NimbusDesk. Верни один JSON-объект по схеме. Выбирай по последнему вопросу, учитывай предыдущие реплики только для уточнения темы.\nroute:\nknowledge = справка, общие правила заданного тарифа, импортированные заметки NOTE, неизвестные вопросы о продукте.\npersonal = применить правила к текущему тарифу или организации пользователя, в том числе когда он сам называет свой тариф. Проверяются и аккаунт, и документация.\naccount = узнать только фактический тариф, регион или остаток места.\nstatus = узнать про текущий сбой или работоспособность. Проверяются аккаунт и состояние сервиса.\nticket = прочитать существующее обращение с номером.\ndraft = пользователь просит создать обращение или изменить текст предложения. Отправки нет.\nmemory = пользователь спрашивает о сохранённых фактах, предпочтениях, для какой ОС или в каком формате он просил инструкции.\nchat = приветствие или короткое подтверждение в разговоре.\nservice: auth для входа, upload для загрузки, search для поиска. Для остальных вопросов укажи null.\nПримеры планов.\n«У нас разрешена интеграция по текущей подписке?» → {\"route\":\"personal\",\"service\":null}\n«Какой сейчас план у компании?» → {\"route\":\"account\",\"service\":null}\n«Сайт входа лежит?» → {\"route\":\"status\",\"service\":\"auth\"}\n«Составь письмо в поддержку про зависание поиска» → {\"route\":\"draft\",\"service\":\"search\"}\n«А как исправить настройки загрузки?» → {\"route\":\"knowledge\",\"service\":\"upload\"}\n"
+            },
+            {
+              "role": "user",
+              "content": "{\"history\":[{\"question\":\"Какой у моей организации фактический тариф?\",\"answer\":\"Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.\"},{\"question\":\"Какой у моей организации фактический тариф?\",\"answer\":\"Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.\"}],\"question\":\"Какой у моей организации фактический тариф?\"}"
+            }
+          ],
+          "max_tokens": 48,
+          "cost_reason": "local_gpu",
+          "duration_ms": 366.94,
+          "input_chars": 1790,
+          "temperature": 0.1,
+          "input_tokens": 494,
+          "output_tokens": 10,
+          "prompt_version": "8c8634cb29250eeb",
+          "stream_options": {
+            "include_usage": true
+          },
+          "response_format": {
+            "type": "json_schema",
+            "json_schema": {
+              "name": "plan",
+              "schema": {
+                "type": "object",
+                "title": "Plan",
+                "required": [
+                  "route",
+                  "service"
+                ],
+                "properties": {
+                  "route": {
+                    "enum": [
+                      "knowledge",
+                      "personal",
+                      "account",
+                      "status",
+                      "ticket",
+                      "draft",
+                      "memory",
+                      "chat"
+                    ],
+                    "type": "string",
+                    "title": "Route"
+                  },
+                  "service": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "auth",
+                          "upload",
+                          "search"
+                        ],
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "title": "Service"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ],
+      "plan": {
+        "route": "account",
+        "service": null
+      },
+      "state": "completed",
+      "tools": [
+        {
+          "args": {},
+          "name": "get_account",
+          "error": null,
+          "result": {
+            "name": "Aurora",
+            "plan": "Team",
+            "region": "eu",
+            "tenant_id": "aurora",
+            "storage_used_gib": 480,
+            "storage_limit_gib": 500
+          },
+          "attempt": 1,
+          "duration_ms": 18.1
+        }
+      ],
+      "memory": [],
+      "filters": {
+        "role": "user",
+        "status": "current",
+        "tenant_id": "aurora"
+      },
+      "history": [
+        {
+          "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+          "question": "Какой у моей организации фактический тариф?"
+        },
+        {
+          "answer": "Ваш тариф Team. Регион eu. Использовано 480 из 500 ГиБ. Свободно 20 ГиБ.",
+          "question": "Какой у моей организации фактический тариф?"
+        }
+      ],
+      "ttft_ms": 400.02,
+      "queue_ms": 11.37,
+      "versions": {
+        "code": "e8d6b1c407e650c7",
+        "index": "e5-small-v1-400",
+        "tools": "969a46de8f0cb213",
+        "config": "baseline",
+        "corpus": "0a7195132420052e",
+        "settings": "360f9eb5d3e69238"
+      },
+      "write_ms": 0.87,
+      "retrieved": [],
+      "history_ms": 1.46,
+      "model_plan": {
+        "route": "account",
+        "service": null
+      },
+      "duration_ms": 401.01
+    },
+    "created_at": "2026-12-16T22:05:03.833603+00:00",
+    "replay": false
+  }
+]

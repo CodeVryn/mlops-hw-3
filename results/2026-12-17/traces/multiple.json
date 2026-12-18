@@ -1,0 +1,178 @@
+{
+  "operation": "message",
+  "user_id": "boris",
+  "session": "s1",
+  "text": "Сейчас вход в нашей организации вообще работает?",
+  "required_tools": [
+    "get_account",
+    "get_service_status"
+  ],
+  "expected_sources": [],
+  "required_facts": [
+    "auth/us: outage, INC-23"
+  ],
+  "errors": [],
+  "stale": false,
+  "request_id": "0000a93e04a64daa92ebe9b8d2bc3bee",
+  "idempotency_key": "c46b29f46b8341cda2c2f417d5dea37c",
+  "payload": {
+    "text": "Сейчас вход в нашей организации вообще работает?",
+    "session": "s1",
+    "idempotency_key": "c46b29f46b8341cda2c2f417d5dea37c"
+  },
+  "state": "completed",
+  "code": null,
+  "answer": "auth/us, outage, INC-23. Сервис входа недоступен; восстановление продолжается.",
+  "proposal_id": null,
+  "ticket_id": null,
+  "trace": {
+    "llm": [
+      {
+        "cost": null,
+        "seed": 42,
+        "model": "qwen3.5-9b-q4",
+        "stage": "plan",
+        "state": "completed",
+        "stream": true,
+        "attempt": 1,
+        "ttft_ms": 103.86,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Ты диспетчер поддержки NimbusDesk. Верни один JSON-объект по схеме. Выбирай по последнему вопросу, учитывай предыдущие реплики только для уточнения темы.\nroute:\nknowledge = справка, общие правила заданного тарифа, импортированные заметки NOTE, неизвестные вопросы о продукте.\npersonal = применить правила к текущему тарифу или организации пользователя, в том числе когда он сам называет свой тариф. Проверяются и аккаунт, и документация.\naccount = узнать только фактический тариф, регион или остаток места.\nstatus = узнать про текущий сбой или работоспособность. Проверяются аккаунт и состояние сервиса.\nticket = прочитать существующее обращение с номером.\ndraft = пользователь просит создать обращение или изменить текст предложения. Отправки нет.\nmemory = пользователь спрашивает о сохранённых фактах, предпочтениях, для какой ОС или в каком формате он просил инструкции.\nchat = приветствие или короткое подтверждение в разговоре.\nservice: auth для входа, upload для загрузки, search для поиска. Для остальных вопросов укажи null.\nПримеры планов.\n«У нас разрешена интеграция по текущей подписке?» → {\"route\":\"personal\",\"service\":null}\n«Какой сейчас план у компании?» → {\"route\":\"account\",\"service\":null}\n«Сайт входа лежит?» → {\"route\":\"status\",\"service\":\"auth\"}\n«Составь письмо в поддержку про зависание поиска» → {\"route\":\"draft\",\"service\":\"search\"}\n«А как исправить настройки загрузки?» → {\"route\":\"knowledge\",\"service\":\"upload\"}\n"
+          },
+          {
+            "role": "user",
+            "content": "{\"history\":[],\"question\":\"Сейчас вход в нашей организации вообще работает?\"}"
+          }
+        ],
+        "max_tokens": 48,
+        "cost_reason": "local_gpu",
+        "duration_ms": 422.0,
+        "input_chars": 1510,
+        "temperature": 0.1,
+        "input_tokens": 394,
+        "output_tokens": 10,
+        "prompt_version": "8c8634cb29250eeb",
+        "stream_options": {
+          "include_usage": true
+        },
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "schema": {
+              "type": "object",
+              "title": "Plan",
+              "required": [
+                "route",
+                "service"
+              ],
+              "properties": {
+                "route": {
+                  "enum": [
+                    "knowledge",
+                    "personal",
+                    "account",
+                    "status",
+                    "ticket",
+                    "draft",
+                    "memory",
+                    "chat"
+                  ],
+                  "type": "string",
+                  "title": "Route"
+                },
+                "service": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "auth",
+                        "upload",
+                        "search"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Service"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    ],
+    "plan": {
+      "route": "status",
+      "service": "auth"
+    },
+    "state": "completed",
+    "tools": [
+      {
+        "args": {},
+        "name": "get_account",
+        "error": null,
+        "result": {
+          "name": "Borealis",
+          "plan": "Business",
+          "region": "us",
+          "tenant_id": "borealis",
+          "storage_used_gib": 1200,
+          "storage_limit_gib": 5000
+        },
+        "attempt": 1,
+        "duration_ms": 17.32
+      },
+      {
+        "args": {
+          "service_id": "auth"
+        },
+        "name": "get_service_status",
+        "error": null,
+        "result": {
+          "region": "us",
+          "status": "outage",
+          "service_id": "auth",
+          "description": "Сервис входа недоступен; восстановление продолжается.",
+          "incident_id": "INC-23"
+        },
+        "attempt": 1,
+        "duration_ms": 19.39
+      }
+    ],
+    "memory": [],
+    "filters": {
+      "role": "user",
+      "status": "current",
+      "tenant_id": "borealis"
+    },
+    "history": [],
+    "ttft_ms": 474.02,
+    "queue_ms": 11.64,
+    "versions": {
+      "code": "e8d6b1c407e650c7",
+      "index": "e5-small-v1-400",
+      "tools": "969a46de8f0cb213",
+      "config": "baseline",
+      "corpus": "0a7195132420052e",
+      "settings": "360f9eb5d3e69238"
+    },
+    "write_ms": 1.35,
+    "retrieved": [],
+    "history_ms": 1.5,
+    "model_plan": {
+      "route": "status",
+      "service": "auth"
+    },
+    "duration_ms": 475.49
+  },
+  "created_at": "2026-12-16T21:59:09.975319+00:00",
+  "replay": false,
+  "notes_seen": [],
+  "hit": null,
+  "tools_ok": true
+}

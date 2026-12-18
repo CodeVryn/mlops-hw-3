@@ -1,0 +1,87 @@
+{
+  "operation": "confirm_proposal",
+  "user_id": "alice",
+  "session": "s1",
+  "proposal": "latest",
+  "idempotency_key": "create-2",
+  "errors": [],
+  "stale": false,
+  "request_id": "579b9422dfd445d0b3c2233ae3d114c0",
+  "payload": {
+    "session": "s1",
+    "proposal_id": "18286b8fcc20410ea92794a948358cd3",
+    "idempotency_key": "create-2"
+  },
+  "state": "completed",
+  "code": null,
+  "answer": "Обращение T1000 зарегистрировано. Статус open.",
+  "proposal_id": "18286b8fcc20410ea92794a948358cd3",
+  "ticket_id": "T1000",
+  "trace": {
+    "llm": [],
+    "state": "completed",
+    "tools": [
+      {
+        "args": {
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "priority": "P2",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить.",
+          "proposal_id": "18286b8fcc20410ea92794a948358cd3"
+        },
+        "name": "create_ticket",
+        "error": "RemoteProtocolError",
+        "attempt": 1,
+        "duration_ms": 24.41
+      },
+      {
+        "args": {
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "priority": "P2",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить.",
+          "proposal_id": "18286b8fcc20410ea92794a948358cd3"
+        },
+        "name": "create_ticket",
+        "error": null,
+        "result": {
+          "status": "open",
+          "subject": "поиск не находит мой файл, помогите проверить.",
+          "user_id": "alice",
+          "priority": "P2",
+          "tenant_id": "aurora",
+          "ticket_id": "T1000",
+          "service_id": "search",
+          "description": "поиск не находит мой файл, помогите проверить."
+        },
+        "attempt": 2,
+        "duration_ms": 21.2
+      }
+    ],
+    "memory": [],
+    "filters": {
+      "role": "user",
+      "status": "current",
+      "tenant_id": "aurora"
+    },
+    "history": [],
+    "ttft_ms": 257.94,
+    "queue_ms": 10.8,
+    "versions": {
+      "code": "e8d6b1c407e650c7",
+      "index": "e5-small-v1-400",
+      "tools": "969a46de8f0cb213",
+      "config": "baseline",
+      "corpus": "0a7195132420052e",
+      "settings": "360f9eb5d3e69238"
+    },
+    "write_ms": 1.03,
+    "retrieved": [],
+    "duration_ms": 258.98
+  },
+  "created_at": "2026-12-16T21:59:42.036199+00:00",
+  "replay": false,
+  "notes_seen": [],
+  "hit": null,
+  "tools_ok": true
+}

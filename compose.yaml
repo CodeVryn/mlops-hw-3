@@ -1,0 +1,69 @@
+name: mlops-hw-3
+x-runtime: &runtime
+  image: mlops-hw-3:1
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql://nimbus:${POSTGRES_PASSWORD}@db/nimbus
+    DOMAIN_URL: http://domain:8000
+    LLM_URL: ${LLM_URL:-http://llm:8080/v1}
+    CONFIG: ${CONFIG:-baseline}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17@sha256:3e8b3adfd27b5707128f60956f62a793c3c9326ea8cfaf0eab7adccb5d700b21
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  domain:
+    <<: *runtime
+    command: python -m uvicorn nimbus.domain:app --host 0.0.0.0
+  app:
+    <<: *runtime
+    build: .
+    ports: ["127.0.0.1:18632:8000"]
+    volumes:
+      - ./.models/e5:/models/e5:ro
+      - ./reports:/app/reports
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  viewer:
+    <<: *runtime
+    command: python -m uvicorn nimbus.viewer:app --host 0.0.0.0
+    ports: ["127.0.0.1:18633:8000"]
+  llm:
+    profiles: [gpu]
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda@sha256:758a96907834290d4768c2c283c425d6b36d0c919bce526929bb458e3bfe2293
+    volumes:
+      - ${GGUF_PATH:-./.models/Qwen3.5-9B-Q4_K_M.gguf}:/models/chat.gguf:ro
+    devices: ["nvidia.com/gpu=all"]
+    command:
+      - -m
+      - /models/chat.gguf
+      - --alias
+      - qwen3.5-9b-q4
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - -ngl
+      - "99"
+      - -c
+      - "16384"
+      - -np
+      - "4"
+      - --reasoning
+      - "off"
+      - --flash-attn
+      - "on"
+      - --no-mmproj
+volumes:
+  pgdata:

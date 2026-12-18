@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!nimbus/
+!config/
+!tests/
+!bench/
+!data/
+!tools/
+**/__pycache__/

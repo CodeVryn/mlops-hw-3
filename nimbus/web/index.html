@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NimbusDesk · Поддержка</title>
+  <link rel="icon" href="/web/nimbus.svg">
+  <link rel="stylesheet" href="/web/chat.css">
+  <script type="module" src="/web/chat.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 42 32" aria-hidden="true">
+        <path fill="#3565f5" d="M11 30a10 10 0 0 1-1.6-19.9A12.6 12.6 0 0 1 34 12a9 9 0 0 1-1.6 18Z"/>
+        <path d="M11 21c6 .5 7-8 12-8m-4 9c5 0 6-6 11-6" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round"/>
+      </svg>
+      NimbusDesk
+    </div>
+    <button id="new" class="quiet" aria-label="Новый чат" title="Новый чат">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Новый чат</span>
+    </button>
+    <button id="account">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+      <span>Войти</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="welcome">
+      <img src="/web/nimbus.svg" alt="" width="244" height="156">
+      <h1>Чем могу помочь?</h1>
+      <p>Я Нимбус, ваш помощник по облачному хранилищу</p>
+    </section>
+    <section id="thread" role="log" aria-label="Диалог" hidden></section>
+    <form id="composer">
+      <textarea id="question" aria-label="Вопрос" placeholder="Напишите свой вопрос…" rows="2" maxlength="1200" required></textarea>
+      <div class="tools">
+        <button id="memory" class="quiet" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M3 8h4m-4 8h4m3-8h6m-6 4h4"/></svg>
+          Память
+        </button>
+        <button id="send" class="primary" aria-label="Отправить" title="Отправить (Enter)">
+          <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </button>
+      </div>
+    </form>
+    <div id="examples">
+      <button data-text="Какой у меня тариф и сколько места осталось?">
+        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.7 16 4.7 16 0v-13M4 12c0 4.7 16 4.7 16 0"/></svg>
+        Мой тариф
+      </button>
+      <button data-text="Работает ли сейчас загрузка файлов в моём регионе?">
+        <svg viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+        Статус загрузки
+      </button>
+      <button data-text="Создай обращение в поддержку: не работает поиск файлов.">
+        <svg viewBox="0 0 24 24"><path d="M3 8V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6V8Zm12-3v2m0 4v2m0 4v2"/></svg>
+        Создать обращение
+      </button>
+    </div>
+  </main>
+  <footer>
+    <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+    Не отправляйте в чат пароли и коды доступа
+  </footer>
+
+  <dialog id="login" aria-labelledby="login-title">
+    <form>
+      <h2 id="login-title">Вход в NimbusDesk</h2>
+      <p>Возьмите токен из файла <code>.env</code>. Для пользователя <code>alice</code> подойдёт значение <code>TOKEN_ALICE</code>.</p>
+      <label>Имя пользователя<input id="username" placeholder="Например, alice" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+      <label>Токен доступа<input id="token" type="password" required autocomplete="off"></label>
+      <p role="alert"></p>
+      <div class="actions">
+        <button type="button" class="cancel">Отмена</button>
+        <button class="primary">Войти</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="facts" aria-labelledby="facts-title">
+    <form>
+      <h2 id="facts-title">Память</h2>
+      <p>Сохранённый факт доступен во всех ваших чатах. Чтобы удалить его, укажите только ключ.</p>
+      <label>Ключ<input id="key" placeholder="Например, os" required maxlength="80" autofocus></label>
+      <label>Значение<input id="value" placeholder="Например, Linux Mint" maxlength="400"></label>
+      <p role="alert"></p>
+      <div class="actions">
+        <button type="button" class="cancel">Отмена</button>
+        <button class="primary" value="save">Запомнить</button>
+        <button value="forget">Забыть</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="trace" aria-labelledby="trace-title">
+    <h2 id="trace-title">Трейс запроса</h2>
+    <pre></pre>
+    <button class="cancel">Закрыть</button>
+  </dialog>
+</body>
+</html>
