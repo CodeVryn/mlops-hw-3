@@ -6,7 +6,7 @@ export CONFIG
 DC = docker compose
 EXEC = $(DC) exec -T --user $(shell id -u):$(shell id -g) app python
 
-.PHONY: up health ask remember forget confirm trace seed test eval load down clean switch rebuild summary
+.PHONY: up health ask remember forget confirm trace seed test test_demo eval load down clean switch rebuild summary
 up:
 	mkdir -p reports/current
 	sh tools/env.sh
@@ -71,6 +71,11 @@ rebuild:
 test:
 	$(EXEC) tools/validate_data.py
 	$(EXEC) -m pytest -p no:cacheprovider -q
+
+test_demo:
+	$(EXEC) -m pytest -p no:cacheprovider -v --no-header \
+		tests/test_domain.py::test_creation_committed_before_disconnect \
+		tests/test_retrieval.py::test_reindex_and_replace_document
 
 eval:
 	$(EXEC) -m bench.evaluate --config $(CONFIG) --split $(SPLIT) --repeats $(REPEATS)
